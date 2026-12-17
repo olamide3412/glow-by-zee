@@ -1,0 +1,230 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../**/*.vue';
+
+:root {
+    --color-primary: #713346;
+    --color-primary-dark: #5F242A;
+    --color-primary-contrast: #ffffff;
+    --color-primary-faint: rgba(113, 51, 70, 0.10);
+    --color-title-dark: #5F242A;
+
+    --brand-primary: #713346;
+    --brand-wine: #5F242A;
+    --brand-rose: #AB5764;
+    --brand-accent: #B8975A;
+    --brand-accent-hover: #9C7D44;
+    --brand-gold-tint: #E9DDBB;
+    --brand-blush: #EBBFD3;
+    --brand-surface: #FBF5F5;
+    --brand-surface-alt: #FAF6F0;
+    --brand-coral: #E2585C;
+    --brand-text: #2B2226;
+}
+
+@theme {
+    /* ── GlowByZee Brand Colours ────────────────────────────────── */
+    --color-primary:          #713346;
+    --color-primary-dark:     #5F242A;
+    --color-primary-contrast: #ffffff;
+    --color-primary-faint:    rgba(113, 51, 70, 0.10);
+    --color-title-dark:       #5F242A;
+
+    --brand-primary:          #713346;
+    --brand-wine:             #5F242A;
+    --brand-rose:             #AB5764;
+    --brand-accent:           #B8975A;
+    --brand-accent-hover:     #9C7D44;
+    --brand-gold-tint:        #E9DDBB;
+    --brand-blush:            #EBBFD3;
+    --brand-surface:          #FBF5F5;
+    --brand-surface-alt:      #FAF6F0;
+    --brand-coral:            #E2585C;
+    --brand-text:             #2B2226;
+
+    /* ── Burgundy Scale ─────────────────────────────────────────── */
+    --color-burgundy-50:      #FBF5F5;
+    --color-burgundy-100:     #F5E6EA;
+    --color-burgundy-200:     #EBBFD3;
+    --color-burgundy-300:     #D499AA;
+    --color-burgundy-400:     #BC7486;
+    --color-burgundy-500:     #AB5764;
+    --color-burgundy-600:     #8E4253;
+    --color-burgundy-700:     #713346;
+    --color-burgundy-800:     #5F242A;
+    --color-burgundy-900:     #471920;
+    --color-burgundy-950:     #2B2226;
+
+    /* ── Champagne Gold Scale ───────────────────────────────────── */
+    --color-gold-50:          #FAF6F0;
+    --color-gold-100:         #F4ECDC;
+    --color-gold-200:         #E9DDBB;
+    --color-gold-300:         #D8C392;
+    --color-gold-400:         #C7AC73;
+    --color-gold-500:         #B8975A;
+    --color-gold-600:         #9C7D44;
+    --color-gold-700:         #7E6334;
+    --color-gold-800:         #614B26;
+    --color-gold-900:         #47361B;
+
+    /* ── Blush / Cream Semantic Colours ─────────────────────────── */
+    --color-blush:            #EBBFD3;
+    --color-blush-soft:       #FBF5F5;
+    --color-cream:            #FAF6F0;
+    --color-rose-accent:      #AB5764;
+    --color-coral-accent:     #E2585C;
+    --color-dark:             #5F242A;
+    --color-light:            #FAF6F0;
+
+    /* ── Typography ─────────────────────────────────────────────── */
+    --font-sans:  'Poppins', system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-serif: 'Cormorant Garamond', Georgia, Cambria, "Times New Roman", serif;
+
+    /* ── Type scale ─────────────────────────────────────────────── */
+    --font-size-2xs: 0.625rem;   /* 10px */
+
+    /* ── Border-radius scale ────────────────────────────────────── */
+    --radius-sm:   0.25rem;
+    --radius:      0.375rem;
+    --radius-lg:   0.5rem;
+    --radius-xl:   1rem;
+    --radius-2xl:  2rem;
+    --radius-pill: 50rem;
+
+    /* ── Animations ─────────────────────────────────────────────── */
+    --animation-border: border-spin 3s linear infinite;
+    --background-size-200: 200% 200%;
+}
+
+/* ── Tailwind utility extras ──────────────────────────────────── */
+@layer utilities {
+    .bg-primary {
+        background-color: var(--color-primary);
+    }
+
+    .text-2xs {
+        font-size: var(--font-size-2xs);
+    }
+
+    .font-display {
+        font-family: var(--font-serif);
+    }
+
+    .animate-border {
+        animation: var(--animation-border);
+    }
+
+    @keyframes border-spin {
+        0%   { background-position: 0% 50%; }
+        50%  { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .rounded-pill  { border-radius: var(--radius-pill); }
+
+    .no-spinners::-webkit-outer-spin-button,
+    .no-spinners::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+    .no-spinners {
+        -moz-appearance: textfield;
+        appearance: textfield;
+    }
+}
+
+/* ── Component defaults ───────────────────────────────────────── */
+@layer components {
+    .btn-primary {
+        @apply px-6 py-2.5 rounded-full text-white bg-burgundy-700 hover:bg-burgundy-800 disabled:bg-stone-400 disabled:cursor-wait font-medium transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-burgundy-700 focus:ring-offset-2;
+    }
+    .btn-secondary {
+        @apply px-6 py-2.5 rounded-full text-burgundy-700 bg-white border border-burgundy-700 hover:bg-burgundy-50 font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-burgundy-700 focus:ring-offset-2;
+    }
+    .btn-gold {
+        @apply px-6 py-2.5 rounded-full text-burgundy-950 bg-gold-200 hover:bg-gold-300 font-semibold transition-colors duration-200 shadow-sm focus:outline-none focus:ring-2 focus:ring-burgundy-700 focus:ring-offset-2;
+    }
+    .btn-primary-red {
+        @apply px-6 py-2 rounded-lg text-white bg-red-600 hover:bg-red-700 disabled:bg-stone-400 disabled:cursor-wait;
+    }
+    .rounded-element {
+        @apply rounded-full px-3 py-1 text-sm text-burgundy-800 bg-burgundy-100 hover:bg-burgundy-200;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="search"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="date"],
+    input[type="url"],
+    select,
+    textarea {
+        @apply block w-full rounded-lg border border-gold-200 px-4 py-3 text-burgundy-950 shadow-2xs ring-1 ring-inset ring-gold-200/70 placeholder:text-stone-400 focus:ring-2 focus:ring-inset focus:ring-burgundy-700 focus:border-burgundy-700 sm:text-sm bg-white;
+    }
+    label {
+        @apply block text-sm font-medium leading-6 text-burgundy-950 first-letter:capitalize;
+    }
+    .primary-btn {
+        @apply flex w-full justify-center rounded-full bg-burgundy-700 px-4 py-2.5 text-sm font-semibold leading-6 text-white shadow-sm hover:bg-burgundy-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy-700 disabled:bg-stone-400 disabled:cursor-wait;
+    }
+    .text-link   { @apply font-semibold text-burgundy-700 hover:text-burgundy-800 underline-offset-4 hover:underline; }
+    .title       { @apply my-6 text-center font-serif text-3xl font-semibold leading-9 text-burgundy-800; }
+    .title-little { @apply my-6 text-center font-serif text-xl font-semibold leading-9 text-burgundy-800; }
+    .error       { @apply text-xs text-red-600 mt-1; }
+    .avatar      { @apply w-8 h-8 rounded-full overflow-hidden object-center object-cover; }
+    .round-btn   { @apply w-8 h-8 overflow-auto rounded-full bg-burgundy-50 focus:outline-none focus:ring-1 focus:ring-burgundy-200 focus:ring-offset-2; }
+    .gold-divider { @apply h-px w-16 bg-gold-500/70; }
+}
+
+/* ── Base / reset ─────────────────────────────────────────────── */
+@layer base {
+    html {
+        font-family:      var(--font-sans);
+        font-size:        1rem;
+        font-weight:      400;
+        line-height:      1.6;
+        color:            #2B2226;
+        background-color: #FFFFFF;
+    }
+
+    body {
+        font-family:      var(--font-sans);
+        font-size:        1rem;
+        font-weight:      400;
+        line-height:      1.6;
+        color:            #2B2226;
+        background-color: #FFFFFF;
+    }
+
+    h1, h2, h3 {
+        font-family: var(--font-serif);
+    }
+}
+
+/* ── Layout resets ────────────────────────────────────────────── */
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+/* ── Browser quirks ───────────────────────────────────────────── */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+    display: none;
+}
+
+/* ── Scrollbar utilities ──────────────────────────────────────── */
+.scrollbar-hide {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
