@@ -10,6 +10,7 @@ defineProps({
 </script>
 
 <template>
+    <!-- Full Testimonials Grid (when approved reviews exist) -->
     <section v-if="items && items.length > 0" class="py-16 sm:py-20 bg-white border-t border-gold-200/70">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto" data-aos="fade-up">
@@ -50,6 +51,33 @@ defineProps({
             <div class="mt-8 text-center">
                 <Link href="/testimonials" class="btn-secondary inline-flex items-center gap-2 text-sm">
                     <span>Read More or Leave a Review</span>
+                    <font-awesome-icon :icon="['fas', 'arrow-right']" class="text-xs" />
+                </Link>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subtle Review Invitation Card (when 0 approved reviews exist yet) -->
+    <section v-else class="py-12 bg-white border-t border-gold-200/60">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-3xl bg-[#FAF6F0] border border-gold-200/80 p-7 sm:p-9 flex flex-col md:flex-row items-center justify-between gap-6" data-aos="fade-up">
+                <div class="text-center md:text-left">
+                    <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-burgundy-700">
+                        <font-awesome-icon :icon="['fas', 'star']" class="text-gold-500" />
+                        <span>Client Feedback</span>
+                    </span>
+                    <h2 class="mt-2 font-serif text-2xl sm:text-3xl font-semibold text-burgundy-800">
+                        Visited GlowByZee Recently?
+                    </h2>
+                    <p class="mt-1.5 text-sm sm:text-base text-burgundy-950/75 max-w-xl">
+                        We'd love to hear about your experience. Your feedback helps us continue offering thoughtful, personalised care.
+                    </p>
+                </div>
+                <Link
+                    href="/testimonials"
+                    class="btn-secondary inline-flex items-center gap-2 text-sm shrink-0"
+                >
+                    <span>Leave a Review</span>
                     <font-awesome-icon :icon="['fas', 'arrow-right']" class="text-xs" />
                 </Link>
             </div>
